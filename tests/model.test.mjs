@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { reeferCo2PerTonne, netColdChainCo2 } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('5 food commodities listed', () => assert.equal(data.foods.length, 5));
+test('1000 km reefer diesel CO2 < 10 kg/tonne', () => assert.ok(reeferCo2PerTonne(1000) < 10));
+test('reefer CO2 scales linearly with distance', () => assert.ok(Math.abs(reeferCo2PerTonne(2000) / reeferCo2PerTonne(1000) - 2) < 1e-9));
+test('higher payload cuts CO2/tonne inversely', () => assert.ok(Math.abs(reeferCo2PerTonne(1000,55,2.6,36) / reeferCo2PerTonne(1000,55,2.6,18) - 0.5) < 1e-9));
+test('zero distance gives zero reefer CO2', () => assert.equal(reeferCo2PerTonne(0), 0));
+test('milk saves > 80x its reefer diesel CO2', () => assert.ok(netColdChainCo2(1000, 0.20, 3.15).ratio > 80));
+test('berries netSaved strongly positive', () => assert.ok(netColdChainCo2(1000, 0.25, 1.8).netSaved > 400));
+test('onions yield modest netSaved', () => assert.ok(netColdChainCo2(1000, 0.03, 0.45).netSaved < 10));
+test('netSaved = avoided - reefer', () => { const r = netColdChainCo2(1000, 0.15, 2.0); assert.ok(Math.abs(r.netSaved - (r.avoided - r.reefer)) < 1e-9); });
+test('poultry footprint exceeds onion > 10x', () => assert.ok(data.foods[4].fp / data.foods[0].fp > 10));
+test('zero spoilage avoided yields negative netSaved', () => assert.ok(netColdChainCo2(1000, 0, 2.0).netSaved < 0));
+test('all avoid_spoil in (0, 1)', () => data.foods.forEach(f => assert.ok(f.avoid_spoil > 0 && f.avoid_spoil < 1)));

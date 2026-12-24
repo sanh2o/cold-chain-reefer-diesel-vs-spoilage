@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Reefer Diesel vs. Spoilage Carbon</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #316</div>
+  <h1>How Reefer Diesel vs. Spoilage Carbon is computed</h1>
+  <p class="thesis">Compares refrigerated-trailer auxiliary diesel emissions (2.68 kg CO₂/L) against avoided embodied farm-gate GHG per tonne.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:var(--bg2,#f4f1ea);padding:12px 14px;border-radius:6px;overflow-x:auto">Reefer_CO2 = (km / v) · L_hr · 2.68 / payload_t &nbsp;|&nbsp; Avoided = spoil_frac · FP · 1,000</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul><li><strong>Poore & Nemecek (2018), Science:</strong> Farm-gate food carbon footprints (kg CO₂e/kg).</li>
+<li><strong>IPCC Mobile Combustion:</strong> Diesel emission factor 2.68 kg CO₂/L.</li></ul>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul><li>Excludes refrigerant leakages (HFC-404A GWP ~3,922) which require tight hose upkeep.</li>
+<li>Does not add cold-room pre-cooling electricity at farm packhouses.</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({ brandMain: "Burn Fuel, Save Food", brandSub: "Cold-Chain Carbon Tradeoff", repo: "https://github.com/sanh2o/cold-chain-reefer-diesel-vs-spoilage", tabs: [['home','index.html',"Overview"],['calc','calculator.html',"Calculator"],['meth','methods.html',"Methods"]], active: 'meth', footerHtml: '<span>Open data &amp; first principles</span><span>MIT License</span>' });
+</script>
+</body></html>
